@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: spring-tool-calling
+  jpa:
+    hibernate:
+      ddl-auto: create
+  datasource:
+    username: postgres
+    password: 828126
+    url: jdbc:postgresql://localhost:5432/postgres
+  ai:
+    openai:
+      api-key: ${OPEN_AI_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.2
+          max-tokens: 256
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
